@@ -1,0 +1,50 @@
+# Konfigurasi aplikasi Wasmer Edge
+# Ganti "owner" dengan username Wasmer kamu (lihat: wasmer whoami).
+kind: wasmer.io/App.v0
+owner: GANTI_USERNAME_WASMER
+name: fuadi-tech-care
+package: .
+
+# MySQL terkelola dari Wasmer; kredensial masuk otomatis sebagai
+# DB_HOST, DB_PORT, DB_NAME, DB_USERNAME, DB_PASSWORD.
+capabilities:
+  database:
+    engine: mysql
+  instaboot:
+    requests:
+      - path: /
+
+volumes:
+  # Tempat file view Blade yang sudah dikompilasi (harus bisa ditulis).
+  - name: data
+    mount: /data
+  # Tempat gambar hasil upload dari panel admin (harus bisa ditulis).
+  - name: uploads
+    mount: /app/public/gambar
+
+scaling:
+  mode: single_concurrency
+
+env:
+  APP_NAME: "Fuadi Tech Care"
+  APP_ENV: production
+  APP_DEBUG: "false"
+  APP_URL: https://fuadi-tech-care.wasmer.app
+  DB_CONNECTION: mysql
+  SESSION_DRIVER: database
+  CACHE_STORE: database
+  QUEUE_CONNECTION: database
+  LOG_CHANNEL: stderr
+  VIEW_COMPILED_PATH: /data/views
+  FILESYSTEM_DISK: local
+
+health_checks:
+  - http:
+      method: get
+      path: /up
+      interval: 30s
+      timeout: 10s
+      unhealthy_threshold: 2
+      healthy_threshold: 1
+      expected_status_codes:
+        - 200
