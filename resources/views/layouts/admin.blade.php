@@ -18,6 +18,7 @@
             ['label' => 'Artikel',   'route' => 'admin.artikel.index',  'icon' => 'newspaper'],
             ['label' => 'Layanan',   'route' => 'admin.layanan.index',  'icon' => 'wrench'],
             ['label' => 'Galeri',    'route' => 'admin.galeri.index',   'icon' => 'images'],
+            ['label' => 'Order',     'route' => 'admin.order.index',    'icon' => 'clipboard-list'],
             ['label' => 'Profil',    'route' => 'admin.profil.edit',    'icon' => 'building-2'],
             ['label' => 'Pesan',     'route' => 'admin.pesan.index',    'icon' => 'mail'],
             ['label' => 'Laporan',   'route' => 'admin.laporan',        'icon' => 'file-text'],

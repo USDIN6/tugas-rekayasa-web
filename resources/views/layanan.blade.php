@@ -130,13 +130,20 @@
                         </x-ui.card-content>
 
                         <x-ui.card-footer class="border-t pt-4">
-                            <a href="https://wa.me/6285171718105?text={{ urlencode('Halo, saya mau tanya soal layanan ' . $l->nama) }}"
-                               class="w-full">
-                                <x-ui.button class="w-full" variant="outline" size="sm">
-                                    <x-lucide-message-circle class="size-4" />
-                                    Tanya layanan ini
-                                </x-ui.button>
-                            </a>
+                            <div class="flex w-full items-center gap-2">
+                                <a href="{{ route('order', ['layanan' => $l->id]) }}" class="flex-1">
+                                    <x-ui.button class="w-full" size="sm">
+                                        <x-lucide-clipboard-list class="size-4" />
+                                        Order
+                                    </x-ui.button>
+                                </a>
+                                <a href="https://wa.me/6285171718105?text={{ urlencode('Halo, saya mau tanya soal layanan ' . $l->nama) }}" class="flex-1">
+                                    <x-ui.button class="w-full" variant="outline" size="sm">
+                                        <x-lucide-message-circle class="size-4" />
+                                        Tanya
+                                    </x-ui.button>
+                                </a>
+                            </div>
                         </x-ui.card-footer>
 
                     </x-ui.card>

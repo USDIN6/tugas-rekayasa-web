@@ -12,7 +12,8 @@
 | --- | --- |
 | Login/Logout manual (session + hash + middleware) | Selesai |
 | CRUD Artikel, Layanan, Galeri, Profil | Selesai |
-| Report PDF (DomPDF) | Selesai, sudah diuji |
+| Modul Order & Transaksi (form publik + kelola admin) | Selesai |
+| Report PDF (DomPDF) — laporan transaksi & layanan | Selesai, sudah diuji |
 | Dashboard admin (ringkasan jumlah data) | Selesai |
 | Validasi form (Laravel) | Selesai |
 | Upload file/gambar | Selesai |
@@ -31,13 +32,14 @@
 ## Urutan rekaman video
 
 1. Buka halaman utama website
-2. Login ke halaman admin
-3. Tunjukkan dashboard (ringkasan jumlah data)
-4. Tambah data (artikel atau layanan) + upload gambar
-5. Ubah data
-6. Hapus data
-7. Buka menu laporan, klik cetak PDF
-8. Logout
+2. Buka halaman Order dan kirim satu order (opsional, menunjukkan form publik)
+3. Login ke halaman admin
+4. Tunjukkan dashboard (ringkasan jumlah data + order terbaru)
+5. Tambah data (artikel atau layanan) + upload gambar
+6. Ubah data
+7. Hapus data
+8. Buka menu laporan, klik cetak PDF
+9. Logout
 
 ## Menjalankan project di lokal
 

@@ -31,7 +31,18 @@
         @endforeach
     </div>
 
-    {{-- Peringatan pesan baru --}}
+    {{-- Peringatan pesan baru & order baru --}}
+    @if ($orderBaru > 0)
+        <x-ui.alert class="mt-6">
+            <x-lucide-clipboard-list class="size-4" />
+            <x-ui.alert-title>Ada {{ $orderBaru }} order baru menunggu konfirmasi</x-ui.alert-title>
+            <x-ui.alert-description>
+                <a href="{{ route('admin.order.index', ['status' => 'menunggu']) }}" class="font-medium underline underline-offset-4">
+                    Buka halaman Order untuk memprosesnya.
+                </a>
+            </x-ui.alert-description>
+        </x-ui.alert>
+    @endif
     @if ($pesanBaru > 0)
         <x-ui.alert class="mt-6">
             <x-lucide-mail class="size-4" />
@@ -79,7 +90,7 @@
                         </span>
                     </div>
                     <x-ui.card-title class="text-base">Laporan PDF</x-ui.card-title>
-                    <x-ui.card-description>Export data layanan ke PDF.</x-ui.card-description>
+                    <x-ui.card-description>Export laporan transaksi & layanan ke PDF.</x-ui.card-description>
                 </x-ui.card-header>
                 <x-ui.card-content>
                     <a href="{{ route('admin.laporan') }}">
@@ -95,6 +106,27 @@
 
     {{-- ══════════ AKTIVITAS TERBARU ══════════ --}}
     <div class="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <x-ui.card>
+            <x-ui.card-header>
+                <x-ui.card-title>Order Terbaru</x-ui.card-title>
+                <x-ui.card-description>5 order terakhir yang masuk.</x-ui.card-description>
+            </x-ui.card-header>
+            <x-ui.card-content class="flex flex-col gap-3">
+                @forelse ($orderTerbaru as $o)
+                    <a href="{{ route('admin.order.show', $o) }}"
+                       class="flex items-center justify-between gap-3 rounded-lg border p-3 transition-colors hover:bg-accent">
+                        <div class="min-w-0">
+                            <p class="truncate text-sm font-medium">{{ $o->nama_pelanggan }} · {{ $o->layanan->nama ?? '—' }}</p>
+                            <p class="truncate text-xs text-muted-foreground">{{ $o->kode }} · {{ $o->harga_rupiah }}</p>
+                        </div>
+                        @include('admin.order._status', ['o' => $o])
+                    </a>
+                @empty
+                    <p class="text-sm text-muted-foreground">Belum ada order masuk.</p>
+                @endforelse
+            </x-ui.card-content>
+        </x-ui.card>
+
         <x-ui.card>
             <x-ui.card-header>
                 <x-ui.card-title>Pesan Terbaru</x-ui.card-title>

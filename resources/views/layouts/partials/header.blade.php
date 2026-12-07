@@ -5,6 +5,7 @@
         ['label' => 'Layanan', 'url' => url('/layanan'),   'route' => 'layanan'],
         ['label' => 'Galeri',  'url' => url('/galeri'),    'route' => 'galeri'],
         ['label' => 'Artikel', 'url' => url('/artikel'),   'route' => 'artikel'],
+        ['label' => 'Order',   'url' => url('/order'),     'route' => 'order'],
         ['label' => 'Kontak',  'url' => url('/kontak'),    'route' => 'kontak'],
     ];
 @endphp
@@ -42,10 +43,10 @@
 
         {{-- Tombol aksi + menu mobile (CSS-only pakai <details>) --}}
         <div class="flex items-center gap-2">
-            <a href="{{ url('/kontak') }}" class="hidden sm:inline-flex">
+            <a href="{{ route('order') }}" class="hidden sm:inline-flex">
                 <x-ui.button size="sm">
-                    <x-lucide-message-circle class="size-4" />
-                    Konsultasi Gratis
+                    <x-lucide-clipboard-list class="size-4" />
+                    Order Sekarang
                 </x-ui.button>
             </a>
 

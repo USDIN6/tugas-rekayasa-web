@@ -5,12 +5,14 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\GaleriController as AdminGaleriController;
 use App\Http\Controllers\Admin\LaporanController;
 use App\Http\Controllers\Admin\LayananController as AdminLayananController;
+use App\Http\Controllers\Admin\OrderController as AdminOrderController;
 use App\Http\Controllers\Admin\PesanController;
 use App\Http\Controllers\Admin\ProfilController;
 use App\Http\Controllers\ArtikelController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\KontakController;
 use App\Http\Controllers\LayananController;
+use App\Http\Controllers\OrderController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -47,6 +49,10 @@ Route::post('/kontak', [KontakController::class, 'store'])->name('kontak.kirim')
 Route::get('/artikel', [ArtikelController::class, 'index'])->name('artikel');
 Route::get('/artikel/{slug}', [ArtikelController::class, 'show'])->name('artikel.detail');
 
+// 6. Order layanan — form publik
+Route::get('/order', [OrderController::class, 'index'])->name('order');
+Route::post('/order', [OrderController::class, 'store'])->name('order.kirim');
+
 // ══════════════════════════ AUTENTIKASI MANUAL ══════════════════════════
 
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
@@ -82,7 +88,11 @@ Route::prefix('admin')
         Route::patch('pesan/{pesan}/status', [PesanController::class, 'updateStatus'])->name('pesan.status');
         Route::delete('pesan/{pesan}', [PesanController::class, 'destroy'])->name('pesan.destroy');
 
+        // Order & transaksi
+        Route::resource('order', AdminOrderController::class);
+        Route::patch('order/{order}/status', [AdminOrderController::class, 'updateStatus'])->name('order.status');
+
         // Laporan PDF
         Route::get('laporan', [LaporanController::class, 'index'])->name('laporan');
-        Route::get('laporan/layanan-pdf', [LaporanController::class, 'layananPdf'])->name('laporan.layanan-pdf');
+        Route::get('laporan/transaksi-pdf', [LaporanController::class, 'transaksiPdf'])->name('laporan.transaksi-pdf');
     });

@@ -21,6 +21,7 @@ $this->call([
             ProfilPerusahaanSeeder::class,
             GaleriSeeder::class,
             ArtikelSeeder::class,
+            OrderSeeder::class,
         ]);
 
     }
