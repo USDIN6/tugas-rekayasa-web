@@ -23,7 +23,7 @@
 - [x] Source code project (folder ini)
 - [x] File database: `database/tugas_rekayasa_web.sql`
 - [x] Lembar identitas: `LEMBAR-IDENTITAS-PENGUMPULAN.pdf`
-- [ ] Repo GitHub public: https://github.com/USDIN6/tugas-rekayasa-web
+- [x] Repo GitHub public: https://github.com/USDIN6/tugas-rekayasa-web
 - [ ] Video screen recording (lihat urutan di bawah)
 - [ ] Video diunggah ke Google Drive, akses "siapa saja yang punya link"
 - [ ] Link Drive diisi di lembar identitas
