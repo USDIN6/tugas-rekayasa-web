@@ -53,6 +53,21 @@ Route::get('/artikel/{slug}', [ArtikelController::class, 'show'])->name('artikel
 Route::get('/order', [OrderController::class, 'index'])->name('order');
 Route::post('/order', [OrderController::class, 'store'])->name('order.kirim');
 
+// 7. Gambar — cek folder upload (public/gambar), lalu cadangan gambar bawaan (public/seed/gambar).
+//    Di hosting, public/gambar dipetakan ke volume yang bisa ditulis, jadi isinya bisa kosong.
+Route::get('/gambar/{path}', function (string $path) {
+    $path = str_replace(['..', '\\'], '', $path);
+
+    foreach ([public_path('gambar/' . $path), public_path('seed/gambar/' . $path)] as $file) {
+        if (is_file($file)) {
+            return response()->file($file);
+        }
+    }
+
+    abort(404);
+})->where('path', '.*')->name('gambar');
+
+
 // ══════════════════════════ AUTENTIKASI MANUAL ══════════════════════════
 
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
