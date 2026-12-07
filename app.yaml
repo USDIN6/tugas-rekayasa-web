@@ -1,7 +1,7 @@
 # Konfigurasi aplikasi Wasmer Edge
 # Ganti "owner" dengan username Wasmer kamu (lihat: wasmer whoami).
 kind: wasmer.io/App.v0
-owner: GANTI_USERNAME_WASMER
+owner: usdin6
 name: fuadi-tech-care
 package: .
 
