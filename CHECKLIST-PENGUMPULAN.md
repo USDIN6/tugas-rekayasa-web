@@ -27,7 +27,7 @@
 - [ ] Video screen recording (lihat urutan di bawah)
 - [ ] Video diunggah ke Google Drive, akses "siapa saja yang punya link"
 - [ ] Link Drive diisi di lembar identitas
-- [ ] Link Wasmer (bonus) diisi di lembar identitas
+- [x] Link Wasmer (bonus) diisi di lembar identitas: https://fuadi-tech-care.wasmer.app
 
 ## Urutan rekaman video
 
