@@ -87,10 +87,6 @@
                 <x-lucide-heart class="size-3.5 text-destructive" />
                 menggunakan Laravel &amp; shadcn/ui
             </p>
-            <a href="{{ route('login') }}" class="inline-flex items-center gap-1.5 text-muted-foreground/60 transition-colors hover:text-foreground">
-                <x-lucide-lock class="size-3.5" />
-                Login Admin
-            </a>
         </div>
 
     </div>
